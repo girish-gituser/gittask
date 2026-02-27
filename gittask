@@ -1,0 +1,20 @@
+name: CI Workflow
+on: [push] 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run a one-line script
+        run: echo "Hello, world! This ran on branch ${{ github.ref_name }}."
+
+      - name: Run a multi-line script
+        run: |
+          echo "This script runs multiple lines."
+          git config user.name "GitHub Actions Bot"
+          git commit --allow-empty -m "Sample commit from workflow"
+          git push
+
