@@ -1,0 +1,28 @@
+branch1 code 
+# Define the stages of the CI/CD pipeline
+stages:
+  - build
+  - test
+
+# Define the 'build-job' in the 'build' stage
+build-job:
+  stage: build
+  script:
+    # Use predefined CI/CD variables in the script
+    - echo "Hello, $GITLAB_USER_LOGIN!"
+    - echo "Building the project..."
+
+# Define 'test-job1' in the 'test' stage
+test-job1:
+  stage: test
+  script:
+    - echo "This job runs some tests."
+    - echo "Current branch is $CI_COMMIT_BRANCH"
+
+# Define 'test-job2' in the 'test' stage
+test-job2:
+  stage: test
+  script:
+    - echo "This job runs more tests."
+    - sleep 20
+
